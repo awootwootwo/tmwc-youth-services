@@ -228,7 +228,9 @@ export function Team() {
     }
     void refresh();
     const timer = setInterval(refresh, 30000);
+    window.addEventListener("focus", refresh);
     return () => {
+      window.removeEventListener("focus", refresh);
       alive = false;
       clearInterval(timer);
     };
@@ -317,6 +319,11 @@ export function Team() {
     <main className="wrap">
       <small>{admin ? "Admin" : "Staff"} dashboard</small>
       <h1>{tab}</h1>
+      {tab === "Requests" && (
+        <button disabled={busy} onClick={() => window.location.reload()}>
+          Refresh inbox
+        </button>
+      )}
       <p role="status">
         {data.requests.filter((r) => r.status === "pending").length} new
         requests · {data.requests.length} total

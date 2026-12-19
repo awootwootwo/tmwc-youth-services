@@ -116,7 +116,7 @@ export function Guest({ list }: { list: Pick<Service, "id" | "title">[] }) {
       </article>
     );
   return (
-    <form onSubmit={send}>
+      <form method="post" onSubmit={send}>
       <p>We’ll contact you to confirm availability. A budget is optional.</p>
       <label>
         Service
@@ -168,6 +168,11 @@ export function Guest({ list }: { list: Pick<Service, "id" | "title">[] }) {
 }
 export function Login() {
   const [state, set] = useState("");
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setReady(true), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
   async function login(e: Submit) {
     e.preventDefault();
     set("Signing in...");
@@ -189,7 +194,7 @@ export function Login() {
     <main className="wrap narrow">
       <small>Staff and admins</small>
       <h1>Team sign in</h1>
-      <form onSubmit={login}>
+      <form method="post" onSubmit={login}>
         <label>
           Email
           <input required name="email" type="email" />
@@ -198,7 +203,7 @@ export function Login() {
           Password
           <input required name="password" type="password" />
         </label>
-        <button disabled={state === "Signing in..."}>Sign in</button>
+        <button disabled={!ready || state === "Signing in..."}>Sign in</button>
         <output>{state}</output>
       </form>
     </main>

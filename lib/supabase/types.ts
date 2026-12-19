@@ -64,7 +64,7 @@ export type SiteContent = {
   updated_at: string;
 };
 
-export type Database = {
+type Schema = {
   public: {
     Tables: {
       services: {
@@ -145,5 +145,14 @@ export type Database = {
         Update: Partial<Pick<SiteContent, "value" | "updated_at">>;
       };
     };
+  };
+};
+
+type Tables = Schema["public"]["Tables"];
+export type Database = {
+  public: {
+    Tables: { [K in keyof Tables]: Tables[K] & { Relationships: [] } };
+    Views: Record<never, never>;
+    Functions: Record<never, never>;
   };
 };

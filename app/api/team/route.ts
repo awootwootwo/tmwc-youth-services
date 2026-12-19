@@ -139,16 +139,18 @@ export async function POST(request: Request) {
       password,
       email_confirm: true,
     });
+    if (error?.code === "email_exists" || error?.code === "user_already_exists")
+      return fail(
+        "This email is already registered. Revoking access keeps the original login.",
+      );
     if (error || !data.user)
       return fail("Check the email and password or use a different email.");
-    const result = await db
-      .from("profiles")
-      .insert({
-        id: data.user.id,
-        email,
-        display_name: name.trim(),
-        role: "staff",
-      });
+    const result = await db.from("profiles").insert({
+      id: data.user.id,
+      email,
+      display_name: name.trim(),
+      role: "staff",
+    });
     if (result.error) {
       await db.auth.admin.deleteUser(data.user.id);
       return fail();

@@ -344,7 +344,7 @@ export function Team() {
           ))}
         </nav>
       )}
-      <output>{state}</output>
+      <output className="team-feedback">{state}</output>
       <fieldset disabled={busy}>
         {tab === "Requests" &&
           (!data.requests.length ? (
@@ -462,8 +462,9 @@ export function Team() {
                 <button
                   className="logout"
                   onClick={() =>
-                    confirm("Revoke team access and unassign requests?") &&
-                    save({ action: "revoke", id: p.id })
+                    confirm(
+                      `Revoke access for ${p.email} and unassign their requests? Their login will remain registered.`,
+                    ) && save({ action: "revoke", id: p.id })
                   }
                 >
                   Revoke access

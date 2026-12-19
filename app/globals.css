@@ -1,3 +1,11 @@
+.team-feedback:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 12px;
+  background: #e4f3eb;
+}
+
 * {
   box-sizing: border-box;
 }

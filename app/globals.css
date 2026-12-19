@@ -1,57 +1,238 @@
-:root {
-  color-scheme: light;
-  --background: #f6f7f9;
-  --foreground: #171717;
-  --muted: #5f6672;
-  --panel: #ffffff;
-  --line: #d9dee7;
-}
-
 * {
   box-sizing: border-box;
 }
-
 body {
   margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fafbf7;
+  color: #122f2a;
+  font:
+    16px/1.55 Arial,
+    sans-serif;
 }
-
-.starter-shell {
-  align-items: center;
+a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+header,
+nav,
+aside,
+.brand {
   display: flex;
-  justify-content: center;
-  min-height: 100vh;
-  padding: 24px;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
 }
-
-.starter-panel {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  max-width: 680px;
-  padding: clamp(24px, 6vw, 56px);
-  width: 100%;
+header {
+  justify-content: space-between;
+  padding: 16px 6%;
+  background: white;
 }
-
-.starter-label {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  margin: 0 0 12px;
+.brand {
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 800;
+}
+.brand img {
+  border-radius: 50%;
+}
+aside {
+  gap: 12px;
+  min-width: 120px;
+  justify-content: end;
+}
+aside span {
+  max-width: 145px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+button,
+.btn {
+  display: inline-block;
+  border: none;
+  border-radius: 7px;
+  background: #115547;
+  color: white;
+  padding: 13px 22px;
+  font: 600 16px Arial;
+  cursor: pointer;
+}
+.logout,
+button[aria-pressed="false"] {
+  background: white;
+  color: #ab3025;
+  border: 1px solid #dadfda;
+}
+button[aria-pressed="false"] {
+  color: #115547;
+}
+button:hover,
+.btn:hover {
+  filter: brightness(0.9);
+}
+a:hover {
+  text-decoration: underline;
+}
+.hero {
+  background:
+    linear-gradient(
+      90deg,
+      #082821ed,
+      rgba(8, 35, 30, 0.67) 40%,
+      transparent 90%
+    ),
+    url(/images/community.jpg) center 48% / cover;
+  color: white;
+  min-height: 68vh;
+  display: grid;
+  align-items: center;
+  padding: 76px 8%;
+}
+.hero div {
+  max-width: 660px;
+}
+small {
+  font-size: 14px;
+  font-weight: bold;
   text-transform: uppercase;
+  color: #16725b;
 }
-
-h1 {
-  font-size: clamp(2.25rem, 8vw, 4rem);
-  line-height: 1;
-  margin: 0 0 16px;
+.hero small,
+em {
+  color: #ffda82;
 }
-
+h1,
+h2 {
+  font:
+    normal 52px/1.07 Georgia,
+    serif;
+  margin: 16px 0 24px;
+}
+.hero h1 {
+  font-size: 82px;
+}
+h2 {
+  font-size: 35px;
+}
 p {
-  color: var(--muted);
-  line-height: 1.65;
+  font-size: 18px;
+  max-width: 55ch;
+  margin: 0 0 28px;
+  white-space: pre-wrap;
+}
+.hero p {
+  max-width: 46ch;
+  font-size: 20px;
+}
+.hero .btn {
+  background: #ffda82;
+  color: #12372e;
+  padding: 17px 23px;
+}
+.more {
+  display: inline-block;
+  margin: 14px 18px;
+  border-bottom: 1px solid;
+}
+.wrap {
+  width: min(84%, 1140px);
+  margin: 64px auto;
+  overflow-wrap: anywhere;
+  min-height: 55vh;
+}
+.narrow {
+  max-width: 620px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+section.split {
+  min-height: 0;
+}
+article,
+form {
+  padding: 26px 0;
+  border-top: 1px solid #cbd6ce;
+  margin-top: 24px;
+}
+label,
+output {
+  display: block;
+  margin: 14px 0;
+  font-weight: 600;
+}
+input:not([type="checkbox"]),
+textarea,
+select {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  background: white;
+  border: 1px solid #a0b3aa;
+  border-radius: 6px;
+  font: inherit;
+  margin-top: 6px;
+  color: inherit;
+}
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
   margin: 0;
+}
+footer {
+  padding: 32px 8%;
+  background: #12372e;
+  color: white;
+}
+@media (max-width: 860px) {
+  header {
+    gap: 12px;
+    padding: 12px 4%;
+  }
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  nav {
+    gap: 12px;
+    font-size: 14px;
+  }
+  aside {
+    min-width: 0;
+  }
+  aside span {
+    display: none;
+  }
+  .hero h1 {
+    font-size: 48px;
+  }
+  .hero {
+    padding: 54px 6%;
+    background-position: 60% center;
+    background-color: #103f3544;
+    background-blend-mode: multiply;
+  }
+  .hero p {
+    font-size: 17px;
+  }
+  .wrap {
+    margin: 38px auto;
+    width: 89%;
+  }
+  .split {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  h1 {
+    font-size: 40px;
+  }
+  button,
+  .btn {
+    padding: 12px;
+  }
 }

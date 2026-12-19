@@ -2,6 +2,8 @@ export type UserRole = "staff" | "admin";
 
 export type RequestStatus =
   | "pending"
+  | "contacted"
+  | "accepted"
   | "in_progress"
   | "declined"
   | "completed";
@@ -79,7 +81,10 @@ export type Database = {
         > &
           Pick<ServiceActivity, "service_id" | "name">;
         Update: Partial<
-          Omit<ServiceActivity, "id" | "service_id" | "created_at" | "updated_at">
+          Omit<
+            ServiceActivity,
+            "id" | "service_id" | "created_at" | "updated_at"
+          >
         >;
       };
       service_requests: {

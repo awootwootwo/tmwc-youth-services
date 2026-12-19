@@ -3,7 +3,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "TMWC Youth Site",
-  description: "Clean rebuild shell for the TMWC Youth website.",
+  description:
+    "Request help from the youth ministry of The Master's Work Church.",
 };
 
 export default function RootLayout({
@@ -13,7 +14,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <Header />
+        {children}
+        <footer>The Master&apos;s Work Church &middot; TMWC Youth</footer>
+      </body>
     </html>
   );
 }
+import { Header } from "./client";
